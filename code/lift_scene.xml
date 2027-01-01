@@ -1,0 +1,58 @@
+<mujoco model="so101_lift">
+
+    <include file="so101_new_calib.xml"/>
+
+    <option
+        timestep="0.002"
+        gravity="0 0 -9.81"
+    />
+
+    <visual>
+        <headlight
+            diffuse="0.8 0.8 0.8"
+            ambient="0.4 0.4 0.4"
+        />
+
+        <global
+            azimuth="140"
+            elevation="-25"
+        />
+    </visual>
+
+    <worldbody>
+
+        <light
+            pos="0 0 3"
+            dir="0 0 -1"
+            directional="true"
+        />
+
+        <geom
+            name="floor"
+            type="plane"
+            pos="0 0 0"
+            size="2 2 0.1"
+            rgba="0.3 0.3 0.3 1"
+        />
+
+        <body
+            name="cube"
+            pos="0.22 0.00 0.020"
+        >
+
+            <freejoint name="cube_joint"/>
+
+            <geom
+                name="cube_geom"
+                type="box"
+                size="0.025 0.015 0.020"
+                mass="0.03"
+                friction="1.0 0.05 0.001"
+                rgba="1 0 0 1"
+            />
+
+        </body>
+
+    </worldbody>
+
+</mujoco>
